@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hierro Sammy, C.A | Catálogo Digital Ferretero</title>
+  <link rel="icon" type="image/png" href="https://i.ibb.co/8ncqcdGg/Logo-White.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Barlow:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Barlow', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#0B2545',    // Azul corporativo profundo estilo retail moderno
+              secondary: '#134074',  // Azul medio vibrante
+              accent: '#FF6B00',     // Naranja ferretero de alto contraste (CTAs / Ofertas)
+              accentHover: '#E05E00',
+              surface: '#F4F6F9',    // Fondo gris claro limpio estilo MultiMax
+              dark: '#08182B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4F6F9;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Barlow', sans-serif;
+    }
+    /* Ocultar barra de scroll en pestañas horizontales manteniendo funcionalidad */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-anim {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR (Estilo Retail / MultiMax) -->
+  <div class="bg-brand-dark text-white text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full font-semibold">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Tasa BCV:</span>
+          <strong id="display-bcv-rate" class="text-amber-300">Cargando...</strong>
+        </span>
+        <span class="hidden md:inline text-slate-400">|</span>
+        <span class="hidden md:inline text-slate-300">Ventas al Mayor y Detal • RIF: J-50055307-2</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Selector de Moneda -->
+        <div class="flex items-center bg-white/10 p-0.5 rounded-lg" role="group">
+          <button onclick="setCurrencyMode('BOTH')" id="btn-curr-BOTH" class="curr-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold transition bg-brand-accent text-white cursor-pointer">
+            $ + Bs.
+          </button>
+          <button onclick="setCurrencyMode('USD')" id="btn-curr-USD" class="curr-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white cursor-pointer">
+            USD ($)
+          </button>
+          <button onclick="setCurrencyMode('BS')" id="btn-curr-BS" class="curr-btn px-2.5 py-0.5 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white cursor-pointer">
+            Bs.
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER (Estilo E-Commerce MultiMax) -->
+  <header class="bg-brand-primary text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3.5">
+      
+      <!-- Logo & H1 Oficial -->
+      <div class="flex items-center justify-between w-full lg:w-auto">
+        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group">
+          <div class="bg-white p-1.5 rounded-xl shadow-md flex items-center justify-center transition-transform group-hover:scale-105">
+            <img 
+              src="https://i.ibb.co/9kJ1CHYC/logo-transparete.png" 
+              onerror="this.src='img/logo.png'"
+              alt="Logo Hierro Sammy, C.A" 
+              class="h-10 sm:h-12 w-auto object-contain"
+            />
+          </div>
+          <div>
+            <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight uppercase leading-none text-white">
+              Hierro Sammy, <span class="text-brand-accent">C.A</span>
+            </h1>
+            <p class="text-[11px] text-slate-300 font-medium tracking-wider uppercase mt-0.5">
+              Ferretería • Acero • Construcción
+            </p>
+          </div>
+        </a>
+
+        <!-- Botón Carrito Móvil -->
+        <button onclick="toggleCartDrawer()" class="lg:hidden relative bg-brand-accent hover:bg-brand-accentHover text-white p-2.5 rounded-xl font-bold flex items-center gap-1.5 shadow-md cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="cart-badge-mobile" class="bg-brand-dark text-white text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- Barra de Búsqueda Central Protagonista -->
+      <div class="w-full lg:flex-1 lg:max-w-2xl">
+        <div class="relative flex items-center">
+          <input
+            type="text"
+            id="search-input"
+            oninput="applyFilters()"
+            placeholder="¿Qué herramienta o material buscas hoy? (Ej: Cabilla, Cemento, SKU...)"
+            class="w-full bg-white text-slate-900 placeholder-slate-400 pl-4 pr-24 py-3 rounded-xl font-medium text-sm border-2 border-transparent focus:border-brand-accent focus:outline-none shadow-sm"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-14 text-slate-400 hover:text-slate-700 p-1.5 cursor-pointer font-bold">✕</button>
+          <button onclick="applyFilters()" class="absolute right-1.5 top-1.5 bottom-1.5 bg-brand-accent hover:bg-brand-accentHover text-white px-4 rounded-lg flex items-center justify-center font-bold transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas Desktop (Asesor & Carrito) -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="https://wa.me/584144077442" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 px-3.5 py-2 rounded-xl border border-white/15 transition">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
+            📞
+          </div>
+          <div class="text-left leading-tight">
+            <div class="text-[10px] text-slate-300 uppercase font-semibold">Asesoría Directa</div>
+            <div class="text-xs font-bold text-white">Armando Diaz</div>
+          </div>
+        </a>
+
+        <button onclick="toggleCartDrawer()" class="bg-brand-accent hover:bg-brand-accentHover text-white font-bold px-4 py-2.5 rounded-xl flex items-center gap-3 transition shadow-md cursor-pointer">
+          <div class="relative">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <div class="text-left leading-tight">
+            <div class="text-[10px] uppercase font-bold text-orange-100">Mi Cotización</div>
+            <div class="text-sm font-extrabold" id="cart-summary-desktop">0 items • $0.00</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE CATEGORÍAS HORIZONTAL (Estilo Navegación Retail) -->
+    <nav class="bg-brand-secondary border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4">
+        <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2">
+          <!-- Renderizado dinámico desde Inventario.csv -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO BANNER PROMOCIONAL (Estilo Carrusel/Banner Retail MultiMax) -->
+  <section class="max-w-7xl w-full mx-auto px-4 pt-6">
+    <div class="bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-primary rounded-2xl p-6 sm:p-9 text-white shadow-lg relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6 border border-slate-200/20">
+      <div class="max-w-2xl z-10 text-center lg:text-left">
+        <span class="inline-block bg-brand-accent text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3 shadow-xs">
+          Catálogo Oficial en Línea
+        </span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight leading-none mb-3">
+          TODO EN HIERRO, ACERO Y <span class="text-amber-300">FERRETERÍA</span>
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mb-5 max-w-xl">
+          Consulta stock en tiempo real, precios en Divisas y Bolívares calculados automáticamente y envía tu orden de compra directo a nuestro asesor <strong>Armando Diaz</strong>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <a href="#catalogo-section" class="bg-brand-accent hover:bg-brand-accentHover text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-md">
+            Ver Productos Disponibles
+          </a>
+          <button onclick="exportCatalogJSON()" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-4 py-3 rounded-xl text-sm transition cursor-pointer">
+            Descargar Catálogo JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Resumen Rápido -->
+      <div class="grid grid-cols-2 gap-3 w-full max-w-sm z-10">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-xl">
+          <div class="text-slate-300 text-xs font-semibold uppercase">Catálogo Total</div>
+          <div id="stat-total-products" class="font-display font-black text-3xl text-white mt-1">0</div>
+          <div class="text-[11px] text-amber-300 mt-0.5">Artículos registrados</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-xl">
+          <div class="text-slate-300 text-xs font-semibold uppercase">En Existencia</div>
+          <div id="stat-in-stock" class="font-display font-black text-3xl text-emerald-400 mt-1">0</div>
+          <div class="text-[11px] text-slate-200 mt-0.5">Listos para despacho</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL: GRILLA DE PRODUCTOS -->
+  <main id="catalogo-section" class="flex-1 max-w-7xl w-full mx-auto px-4 py-7">
+    
+    <!-- Barra de Control y Ordenamiento -->
+    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-6 bg-brand-accent rounded-full"></span>
+        <h3 class="font-display font-extrabold text-xl uppercase text-brand-primary" id="active-category-title">
+          Todos los Productos
+        </h3>
+        <span id="results-counter" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">
+          0 productos
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+          <input type="checkbox" id="only-stock-checkbox" onchange="applyFilters()" class="rounded text-brand-accent focus:ring-brand-accent" />
+          <span>Solo disponibles</span>
+        </label>
+
+        <select id="sort-select" onchange="applyFilters()" class="bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg px-3 py-2 focus:outline-none focus:border-brand-primary">
+          <option value="DEFAULT">Ordenar por: Relevancia</option>
+          <option value="PRICE_ASC">Precio: Menor a Mayor</option>
+          <option value="PRICE_DESC">Precio: Mayor a Menor</option>
+          <option value="NAME_ASC">Nombre: A - Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grilla de Tarjetas Estilo Retail -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+
+    <!-- Estado Vacío / Diagnóstico CSV -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center my-6 shadow-xs">
+      <div class="text-4xl mb-3">📦</div>
+      <h3 class="font-display font-extrabold text-2xl uppercase text-brand-primary mb-1">No se encontraron productos</h3>
+      <p class="text-sm text-slate-500 max-w-md mx-auto mb-3">
+        Asegúrate de que el archivo <strong>Inventario.csv</strong> esté en la carpeta raíz junto a <strong>index.html</strong>.
+      </p>
+      <p id="csv-debug-info" class="text-xs text-slate-400 font-mono bg-slate-50 p-2 rounded max-w-lg mx-auto mb-4"></p>
+      <button onclick="resetFilters()" class="bg-brand-primary hover:bg-brand-secondary text-white font-bold px-5 py-2.5 rounded-xl text-xs uppercase transition cursor-pointer">
+        Restablecer Filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- FOOTER CORPORATIVO -->
+  <footer class="bg-brand-dark text-slate-300 border-t-4 border-brand-accent mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <img src="https://i.ibb.co/9kJ1CHYC/logo-transparete.png" alt="Hierro Sammy" class="h-10 bg-white p-1 rounded-lg" />
+          <div>
+            <div class="font-display font-black text-xl text-white uppercase">Hierro Sammy, C.A</div>
+            <div class="text-xs text-slate-400">RIF: J-50055307-2</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Soluciones integrales en acero, materiales de construcción y herramientas ferreteras. Catálogo digital sincronizado con nuestro inventario oficial.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-3">Contacto Directo</h4>
+        <ul class="space-y-2 text-xs">
+          <li class="flex items-center gap-2">
+            <span class="text-brand-accent font-bold">Asesor de Ventas:</span>
+            <span class="text-white font-semibold">Armando Diaz</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-brand-accent font-bold">Teléfono / WhatsApp:</span>
+            <a href="https://wa.me/584144077442" target="_blank" class="text-emerald-400 hover:underline font-mono font-bold">+58 414-4077442</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-3">Datos y Exportación</h4>
+        <p class="text-xs text-slate-400 mb-3">
+          Puedes descargar la estructura completa del catálogo actual en formato JSON para integraciones o respaldo local.
+        </p>
+        <button onclick="exportCatalogJSON()" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+          ⬇ Exportar Inventario a JSON
+        </button>
+      </div>
+    </div>
+    <div class="bg-black/40 py-3.5 text-center text-xs text-slate-400 border-t border-white/10">
+      © 2026 Hierro Sammy, C.A — Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE DE PRODUCTO -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-brand-primary text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modal-sku" class="bg-brand-accent text-white font-bold text-xs px-2.5 py-0.5 rounded-md uppercase">SKU</span>
+          <span id="modal-category" class="text-xs text-slate-200 font-semibold uppercase tracking-wider">CATEGORÍA</span>
+        </div>
+        <button onclick="closeProductModal()" class="text-slate-300 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div class="sm:col-span-5 bg-slate-50 rounded-xl p-4 flex items-center justify-center border border-slate-200 h-56">
+          <img id="modal-img" src="" alt="Producto" class="max-h-full max-w-full object-contain" />
+        </div>
+        <div class="sm:col-span-7 space-y-3.5">
+          <h3 id="modal-title" class="font-display font-black text-2xl text-brand-primary uppercase leading-tight">Nombre Producto</h3>
+          <div id="modal-stock-badge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-md">Disponible</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-[11px] font-bold uppercase text-slate-400 mb-1">Especificaciones</div>
+            <p id="modal-desc" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+          </div>
+          <div class="bg-brand-surface rounded-xl p-3.5 flex items-center justify-between border border-slate-200">
+            <div>
+              <div class="text-[11px] text-slate-500 uppercase font-bold">Precio Ref. USD</div>
+              <div id="modal-price-usd" class="font-display font-black text-2xl text-brand-primary">$0.00</div>
+            </div>
+            <div class="text-right border-l border-slate-300 pl-4">
+              <div class="text-[11px] text-slate-500 uppercase font-bold">Precio Bolívares</div>
+              <div id="modal-price-bs" class="font-display font-extrabold text-xl text-slate-800">Bs. 0,00</div>
+            </div>
+          </div>
+          <button id="modal-add-btn" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold uppercase py-3 px-4 rounded-xl text-sm transition shadow-md cursor-pointer">
+            Agregar a Cotización
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL: LISTA DE COTIZACIÓN / PEDIDO WHATSAPP -->
+  <div id="cart-drawer-overlay" onclick="toggleCartDrawer()" class="fixed inset-0 z-50 hidden bg-slate-950/60 transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-brand-primary text-white px-5 py-4 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-black text-xl uppercase tracking-wide flex items-center gap-2">
+          <span>🛒 Mi Cotización</span>
+        </h3>
+        <p class="text-xs text-slate-300">Atención directa: Armando Diaz</p>
+      </div>
+      <button onclick="toggleCartDrawer()" class="bg-white/10 hover:bg-white/20 text-white w-8 h-8 rounded-lg font-bold transition cursor-pointer">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+
+    <div class="bg-white border-t border-slate-200 p-4 space-y-3">
+      <div class="space-y-2">
+        <input 
+          type="text" 
+          id="customer-name" 
+          oninput="validateQuoteForm()"
+          placeholder="Tu Nombre o Empresa *" 
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium focus:outline-none focus:border-brand-primary" 
+        />
+        <input 
+          type="text" 
+          id="customer-id" 
+          oninput="validateQuoteForm()"
+          placeholder="Cédula o RIF (Ej: V-12345678 / J-12345678-9) *" 
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium focus:outline-none focus:border-brand-primary" 
+        />
+      </div>
+
+      <div class="bg-brand-surface rounded-xl p-3 space-y-1 border border-slate-200">
+        <div class="flex justify-between items-center text-xs text-slate-500">
+          <span>Tasa BCV aplicada:</span>
+          <span id="cart-bcv-rate-label" class="font-bold text-slate-700">0,00 Bs.</span>
+        </div>
+        <div class="flex justify-between items-center pt-1 border-t border-slate-200">
+          <span class="font-bold uppercase text-xs text-slate-600">Total Divisas:</span>
+          <span id="cart-total-usd" class="font-display font-black text-2xl text-brand-primary">$0.00</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-bold uppercase text-xs text-slate-600">Total Bolívares:</span>
+          <span id="cart-total-bs" class="font-display font-extrabold text-base text-slate-800">Bs. 0,00</span>
+        </div>
+      </div>
+
+      <div id="whatsapp-validation-alert" class="hidden bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-xs font-semibold">
+        <span id="whatsapp-validation-text">Completa tu Nombre y Cédula/RIF para enviar el pedido.</span>
+      </div>
+
+      <button 
+        id="btn-send-whatsapp"
+        onclick="sendWhatsAppOrder()" 
+        class="w-full bg-slate-300 text-slate-500 cursor-not-allowed font-bold uppercase py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2"
+      >
+        Enviar Pedido a Armando Diaz (+584144077442)
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // Objeto JSON centralizado del catálogo
+    let catalogJSON = {
+      empresa: "Hierro Sammy, C.A",
+      rif: "J-50055307-2",
+      contacto: {
+        asesor: "Armando Diaz",
+        telefono: "+584144077442"
+      },
+      tasaCambio: 0,
+      fechaActualizacion: new Date().toISOString(),
+      productos: []
+    };
+
+    let cart = [];
+    let selectedCategory = "TODOS";
+    let currencyMode = "BOTH";
+
+    const config = {
+      whatsappPhone: "584144077442",
+      // Rutas locales prioritarias y respaldo automático en GitHub
+      csvSources: [
+        `./Inventario.csv?v=${Date.now()}`,
+        `Inventario.csv?v=${Date.now()}`,
+        `../Inventario.csv?v=${Date.now()}`,
+        `https://raw.githubusercontent.com/rescuesystemvnzla-oss/Ferreteria-Hierro-Sammy/main/Inventario.csv?v=${Date.now()}`
+      ]
+    };
+
+    async function initApp() {
+      const savedCart = localStorage.getItem("hierro_sammy_cart");
+      if (savedCart) {
+        try { cart = JSON.parse(savedCart) || []; } catch (e) { cart = []; }
+      }
+
+      await loadInventoryCsv();
+      updateHeaderUI();
+      renderCategoryTabs();
+      applyFilters();
+      renderCart();
+      validateQuoteForm();
+    }
+
+    // Resolución inteligente de rutas de imágenes (../img, ./img, URL externa o extensión automática)
+    function resolveImageCandidates(rawFoto, sku) {
+      const candidates = [];
+      const cleanFoto = (rawFoto || "").trim();
+      const cleanSku = (sku || "").trim();
+
+      if (cleanFoto) {
+        if (cleanFoto.startsWith("http://") || cleanFoto.startsWith("https://") || cleanFoto.startsWith("data:")) {
+          candidates.push(cleanFoto);
+        } else {
+          // Limpiar prefijos para reconstruir rutas tanto en ./img/ como en ../img/
+          const fileName = cleanFoto.replace(/^(\.\.\/|\.\/)?(img\/)?/i, "");
+          candidates.push(`../img/${fileName}`);
+          candidates.push(`img/${fileName}`);
+          candidates.push(cleanFoto);
+
+          if (!/\.(jpg|jpeg|png|webp|gif)$/i.test(fileName)) {
+            candidates.push(`../img/${fileName}.jpg`, `../img/${fileName}.png`, `../img/${fileName}.webp`);
+            candidates.push(`img/${fileName}.jpg`, `img/${fileName}.png`, `img/${fileName}.webp`);
+          }
+        }
+      }
+
+      if (cleanSku) {
+        candidates.push(
+          `../img/${cleanSku}.jpg`,
+          `../img/${cleanSku}.png`,
+          `../img/${cleanSku}.webp`,
+          `img/${cleanSku}.jpg`,
+          `img/${cleanSku}.png`,
+          `img/${cleanSku}.webp`
+        );
+      }
+
+      // Placeholder SVG embebido sin depender de internet
+      const svgFallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <rect width="300" height="300" fill="#F1F5F9"/>
+          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-weight="bold" font-size="16">HIERRO SAMMY, C.A</text>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">${cleanSku || 'Sin Imagen'}</text>
+        </svg>`
+      );
+      candidates.push(svgFallback);
+
+      return [...new Set(candidates)];
+    }
+
+    // Manejador de respaldo progresivo para etiquetas <img>
+    function handleImgFallback(imgElement) {
+      const list = JSON.parse(imgElement.dataset.fallbacks || "[]");
+      let idx = parseInt(imgElement.dataset.fallbackIdx || "0", 10) + 1;
+      if (idx < list.length) {
+        imgElement.dataset.fallbackIdx = idx;
+        imgElement.src = list[idx];
+      }
+    }
+
+    async function loadInventoryCsv() {
+      let loaded = false;
+      let lastError = "";
+
+      for (const url of config.csvSources) {
+        try {
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) {
+            lastError = `HTTP ${response.status} en ${url}`;
+            continue;
+          }
+          const csvText = await response.text();
+          if (csvText && csvText.trim().length > 0) {
+            parseCsvToJson(csvText);
+            loaded = true;
+            break;
+          }
+        } catch (err) {
+          lastError = `${url} (${err.message})`;
+        }
+      }
+
+      if (!loaded) {
+        document.getElementById("display-bcv-rate").textContent = "Sin conexión CSV";
+        document.getElementById("status-dot").classList.replace("bg-emerald-400", "bg-red-500");
+        document.getElementById("csv-debug-info").textContent =
+          `Nota: Si abres index.html con doble clic (file://), los navegadores bloquean fetch() por seguridad CORS. Ábrelo con Live Server en VS Code o súbelo a GitHub Pages. Detalle: ${lastError}`;
+      }
+    }
+
+    function parseNumericValue(rawStr) {
+      if (rawStr === undefined || rawStr === null) return 0;
+      let cleaned = String(rawStr).replace(/[^\d.,-]/g, "").trim();
+      if (!cleaned) return 0;
+      if (cleaned.includes(".") && cleaned.includes(",")) {
+        cleaned = cleaned.lastIndexOf(",") > cleaned.lastIndexOf(".")
+          ? cleaned.replace(/\./g, "").replace(",", ".")
+          : cleaned.replace(/,/g, "");
+      } else if (cleaned.includes(",")) {
+        cleaned = cleaned.replace(",", ".");
+      }
+      const num = parseFloat(cleaned);
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    function normalizeHeader(str) {
+      return String(str || "")
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function parseCsvToJson(text) {
+      const cleanText = text.replace(/^\uFEFF/, "");
+      const firstLine = cleanText.split(/\r?\n/)[0] || "";
+      const delimiter = (firstLine.match(/;/g) || []).length >= (firstLine.match(/,/g) || []).length ? ";" : ",";
+
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const char = cleanText[i];
+        const nextChar = cleanText[i + 1];
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') { currentField += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (char === delimiter && !inQuotes) {
+          currentRow.push(currentField.trim());
+          currentField = "";
+        } else if ((char === '\r' || char === '\n') && !inQuotes) {
+          if (char === '\r' && nextChar === '\n') i++;
+          currentRow.push(currentField.trim());
+          if (currentRow.length > 1 || currentRow[0] !== "") rows.push(currentRow);
+          currentRow = [];
+          currentField = "";
+        } else {
+          currentField += char;
+        }
+      }
+      if (currentField !== "" || currentRow.length > 0) {
+        currentRow.push(currentField.trim());
+        rows.push(currentRow);
+      }
+
+      if (rows.length < 2) return;
+
+      let headerRowIndex = 0;
+      for (let r = 0; r < Math.min(rows.length, 5); r++) {
+        const norm = rows[r].map(normalizeHeader);
+        if (norm.some(h => h.includes("CODIGO") || h.includes("PRODUCTO") || h.includes("NOMBRE") || h.includes("TASA"))) {
+          headerRowIndex = r;
+          break;
+        }
+      }
+
+      const headers = rows[headerRowIndex].map(normalizeHeader);
+      const findCol = (keywords, fallback) => {
+        const exact = headers.findIndex(h => keywords.includes(h));
+        if (exact !== -1) return exact;
+        const partial = headers.findIndex(h => keywords.some(k => h.includes(k)));
+        return partial !== -1 ? partial : fallback;
+      };
+
+      const tasaCol = findCol(["TASA DE CAMBIO", "TASA_DE_CAMBIO", "TASA BCV", "TASA"], -1);
+      const codeCol = findCol(["CODIGO", "COD", "SKU", "ID", "REF"], 0);
+      const nameCol = findCol(["PRODUCTO", "NOMBRE", "ARTICULO"], 1);
+      const catCol = findCol(["CATEGORIA", "DEPARTAMENTO", "LINEA", "GRUPO"], 2);
+      const descCol = findCol(["DESCRIPCION", "DETALLE", "ESPECIFICACION"], 3);
+      const stockCol = findCol(["STOCK", "EXISTENCIA", "CANTIDAD", "INVENTARIO", "DISPONIBLE"], 4);
+      const usdCol = findCol(["PRECIO USD", "PRECIO $", "DOLAR", "DIVISA", "USD", "PRECIO"], 5);
+      const bsCol = findCol(["PRECIO BS", "BOLIVARES", "PRECIO BCV", "BS"], 6);
+      const imgCol = findCol(["FOTO", "IMAGEN", "URL", "IMG"], 7);
+
+      if (tasaCol !== -1) {
+        for (let i = headerRowIndex + 1; i < rows.length; i++) {
+          const val = parseNumericValue(rows[i][tasaCol]);
+          if (val > 0) {
+            catalogJSON.tasaCambio = Number(val.toFixed(4));
+            break;
+          }
+        }
+      }
+
+      const items = [];
+      for (let i = headerRowIndex + 1; i < rows.length; i++) {
+        const cols = rows[i];
+        if (!cols || cols.length === 0) continue;
+
+        const codigo = (cols[codeCol] || "").trim();
+        const producto = (cols[nameCol] || "").trim();
+        if (!codigo && !producto) continue;
+
+        const categoria = ((cols[catCol] || "GENERAL").trim() || "GENERAL").toUpperCase();
+        const descripcion = (cols[descCol] || "").trim();
+        const stock = Math.max(0, parseInt(String(cols[stockCol] || "0").replace(/[^\d-]/g, ""), 10) || 0);
+        let precioUsd = parseNumericValue(cols[usdCol]);
+        const precioBsCsv = parseNumericValue(cols[bsCol]);
+        const fotoRaw = (cols[imgCol] || "").trim();
+
+        if (precioUsd === 0 && precioBsCsv > 0 && catalogJSON.tasaCambio > 0) {
+          precioUsd = precioBsCsv / catalogJSON.tasaCambio;
+        }
+
+        const imageCandidates = resolveImageCandidates(fotoRaw, codigo);
+
+        items.push({
+          codigo: codigo || `SKU-${i}`,
+          producto: producto || "Artículo Ferretero",
+          categoria,
+          descripcion,
+          stock,
+          precioUsd: Number(precioUsd.toFixed(2)),
+          precioBs: Number((precioUsd * catalogJSON.tasaCambio).toFixed(2)),
+          imagenPrincipal: imageCandidates[0],
+          imagenesFallback: imageCandidates
+        });
+      }
+
+      catalogJSON.productos = items;
+      catalogJSON.fechaActualizacion = new Date().toISOString();
+    }
+
+    function exportCatalogJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(catalogJSON, null, 2));
+      const downloadAnchor = document.createElement("a");
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "catalogo_hierro_sammy.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast("Archivo catalogo_hierro_sammy.json descargado");
+    }
+
+    function getProductStockStatus(item) {
+      if (!item || item.stock <= 0) return "AGOTADO";
+      const inCart = cart.find(c => c.codigo === item.codigo);
+      if (inCart && inCart.qty >= item.stock) return "LIMITE";
+      return "DISPONIBLE";
+    }
+
+    function updateHeaderUI() {
+      const rateStr = catalogJSON.tasaCambio > 0
+        ? catalogJSON.tasaCambio.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " Bs."
+        : "No definida";
+
+      document.getElementById("display-bcv-rate").textContent = rateStr;
+      document.getElementById("stat-total-products").textContent = catalogJSON.productos.length;
+      document.getElementById("stat-in-stock").textContent = catalogJSON.productos.filter(p => p.stock > 0).length;
+      document.getElementById("cart-bcv-rate-label").textContent = rateStr;
+    }
+
+    function setCurrencyMode(mode) {
+      currencyMode = mode;
+      document.querySelectorAll(".curr-btn").forEach(btn => {
+        btn.classList.remove("bg-brand-accent", "text-white");
+        btn.classList.add("text-slate-300");
+      });
+      const activeBtn = document.getElementById("btn-curr-" + mode);
+      activeBtn.classList.remove("text-slate-300");
+      activeBtn.classList.add("bg-brand-accent", "text-white");
+      applyFilters();
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("category-tabs");
+      const categories = ["TODOS", ...new Set(catalogJSON.productos.map(p => p.categoria))];
+      container.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat;
+        const count = cat === "TODOS"
+          ? catalogJSON.productos.length
+          : catalogJSON.productos.filter(p => p.categoria === cat).length;
+        const safeCat = cat.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+        return `
+          <button onclick="selectCategory('${safeCat}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase transition flex items-center gap-1.5 cursor-pointer ${
+            isActive
+              ? "bg-brand-accent text-white shadow-xs"
+              : "text-slate-200 hover:bg-white/10 hover:text-white"
+          }">
+            <span>${cat}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-black/20 text-white" : "bg-white/10 text-slate-300"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.getElementById("active-category-title").textContent =
+        cat === "TODOS" ? "Todos los Productos" : cat;
+      renderCategoryTabs();
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedCategory = "TODOS";
+      document.getElementById("search-input").value = "";
+      document.getElementById("only-stock-checkbox").checked = false;
+      document.getElementById("sort-select").value = "DEFAULT";
+      document.getElementById("active-category-title").textContent = "Todos los Productos";
+      renderCategoryTabs();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const onlyStock = document.getElementById("only-stock-checkbox").checked;
+      const sortBy = document.getElementById("sort-select").value;
+
+      document.getElementById("clear-search-btn").classList.toggle("hidden", query.length === 0);
+
+      let filtered = catalogJSON.productos.filter(item => {
+        const matchesCat = selectedCategory === "TODOS" || item.categoria === selectedCategory;
+        const matchesStock = !onlyStock || item.stock > 0;
+        const matchesQuery = !query ||
+          item.codigo.toLowerCase().includes(query) ||
+          item.producto.toLowerCase().includes(query) ||
+          item.categoria.toLowerCase().includes(query) ||
+          item.descripcion.toLowerCase().includes(query);
+        return matchesCat && matchesStock && matchesQuery;
+      });
+
+      if (sortBy === "PRICE_ASC") {
+        filtered.sort((a, b) => a.precioUsd - b.precioUsd);
+      } else if (sortBy === "PRICE_DESC") {
+        filtered.sort((a, b) => b.precioUsd - a.precioUsd);
+      } else if (sortBy === "NAME_ASC") {
+        filtered.sort((a, b) => a.producto.localeCompare(b.producto));
+      }
+
+      renderProductGrid(filtered);
+    }
+
+    function renderProductGrid(list) {
+      const grid = document.getElementById("product-grid");
+      const emptyState = document.getElementById("empty-state");
+      document.getElementById("results-counter").textContent = `${list.length} productos`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map(item => {
+        const status = getProductStockStatus(item);
+        const safeCode = item.codigo.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const fallbacksAttr = JSON.stringify(item.imagenesFallback).replace(/"/g, "&quot;");
+
+        let badgeHtml = `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Disponible (${item.stock})</span>`;
+        if (status === "AGOTADO") {
+          badgeHtml = `<span class="bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Agotado</span>`;
+        } else if (status === "LIMITE") {
+          badgeHtml = `<span class="bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">Límite Stock</span>`;
+        }
+
+        const bsVal = item.precioUsd * catalogJSON.tasaCambio;
+        let priceHtml = "";
+        if (currencyMode === "USD") {
+          priceHtml = `<div class="font-display font-black text-2xl text-brand-primary">$${item.precioUsd.toFixed(2)}</div>`;
+        } else if (currencyMode === "BS") {
+          priceHtml = `<div class="font-display font-black text-xl text-brand-primary">Bs. ${bsVal.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>`;
+        } else {
+          priceHtml = `
+            <div class="flex items-baseline justify-between">
+              <span class="font-display font-black text-2xl text-brand-primary">$${item.precioUsd.toFixed(2)}</span>
+              <span class="text-xs font-bold text-slate-500">Bs. ${bsVal.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+            </div>`;
+        }
+
+        let actionBtn = `<button onclick="addToCart('${safeCode}')" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold py-2.5 px-3 rounded-xl text-xs uppercase transition shadow-xs cursor-pointer">+ Agregar al Pedido</button>`;
+        if (status === "AGOTADO") {
+          actionBtn = `<button disabled class="w-full bg-slate-100 text-slate-400 font-bold py-2.5 px-3 rounded-xl text-xs uppercase cursor-not-allowed">Sin Existencia</button>`;
+        } else if (status === "LIMITE") {
+          actionBtn = `<button disabled class="w-full bg-amber-100 text-amber-800 font-bold py-2.5 px-3 rounded-xl text-xs uppercase cursor-not-allowed">Máximo en Lista</button>`;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 hover:border-brand-secondary hover:shadow-xl transition-all duration-200 flex flex-col overflow-hidden group">
+            <!-- Cabecera Tarjeta -->
+            <div class="px-3.5 pt-3 pb-2 flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${item.codigo}</span>
+              ${badgeHtml}
+            </div>
+
+            <!-- Imagen Producto -->
+            <div onclick="openProductModal('${safeCode}')" class="relative h-48 bg-white px-4 py-2 flex items-center justify-center cursor-pointer overflow-hidden">
+              <img 
+                src="${item.imagenPrincipal}" 
+                data-fallbacks="${fallbacksAttr}"
+                data-fallback-idx="0"
+                onerror="handleImgFallback(this)"
+                alt="${item.producto}" 
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" 
+              />
+            </div>
+
+            <!-- Cuerpo Tarjeta -->
+            <div class="p-4 pt-2 flex-1 flex flex-col border-t border-slate-100">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-brand-secondary mb-1">${item.categoria}</div>
+              <h4 onclick="openProductModal('${safeCode}')" class="font-bold text-sm text-slate-900 leading-snug mb-1.5 cursor-pointer hover:text-brand-accent line-clamp-2">
+                ${item.producto}
+              </h4>
+              <p class="text-xs text-slate-500 line-clamp-2 mb-3 flex-1">${item.descripcion || "Producto de calidad garantizada Hierro Sammy."}</p>
+
+              <!-- Bloque Precio -->
+              <div class="bg-brand-surface rounded-xl p-2.5 mb-3 border border-slate-200/70">
+                ${priceHtml}
+              </div>
+
+              <!-- Botones -->
+              <div class="flex items-center gap-2">
+                <button onclick="openProductModal('${safeCode}')" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer" title="Ver Ficha">
+                  👁
+                </button>
+                <div class="flex-1">${actionBtn}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(codigo) {
+      const item = catalogJSON.productos.find(p => p.codigo === codigo);
+      if (!item) return;
+
+      const status = getProductStockStatus(item);
+      document.getElementById("modal-sku").textContent = item.codigo;
+      document.getElementById("modal-category").textContent = item.categoria;
+      document.getElementById("modal-title").textContent = item.producto;
+      document.getElementById("modal-desc").textContent = item.descripcion || "Sin descripción adicional.";
+      document.getElementById("modal-price-usd").textContent = "$" + item.precioUsd.toFixed(2);
+      document.getElementById("modal-price-bs").textContent = "Bs. " + (item.precioUsd * catalogJSON.tasaCambio).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const modalImg = document.getElementById("modal-img");
+      modalImg.dataset.fallbacks = JSON.stringify(item.imagenesFallback);
+      modalImg.dataset.fallbackIdx = "0";
+      modalImg.onerror = function() { handleImgFallback(this); };
+      modalImg.src = item.imagenPrincipal;
+
+      const badge = document.getElementById("modal-stock-badge");
+      const addBtn = document.getElementById("modal-add-btn");
+
+      if (status === "AGOTADO") {
+        badge.className = "inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-red-100 text-red-700 uppercase";
+        badge.textContent = "Agotado";
+        addBtn.disabled = true;
+        addBtn.textContent = "Sin Existencia";
+        addBtn.className = "w-full bg-slate-200 text-slate-400 font-bold uppercase py-3 px-4 rounded-xl text-sm cursor-not-allowed";
+      } else if (status === "LIMITE") {
+        badge.className = "inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 uppercase";
+        badge.textContent = "Límite alcanzado";
+        addBtn.disabled = true;
+        addBtn.textContent = "Máximo en Cotización";
+        addBtn.className = "w-full bg-amber-100 text-amber-800 font-bold uppercase py-3 px-4 rounded-xl text-sm cursor-not-allowed";
+      } else {
+        badge.className = "inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 uppercase";
+        badge.textContent = `Disponible (${item.stock} unid.)`;
+        addBtn.disabled = false;
+        addBtn.textContent = "+ Agregar a Cotización";
+        addBtn.className = "w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold uppercase py-3 px-4 rounded-xl text-sm transition shadow-md cursor-pointer";
+        addBtn.onclick = () => { addToCart(item.codigo); closeProductModal(); };
+      }
+
+      document.getElementById("product-modal").classList.remove("hidden");
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.add("hidden");
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("cart-drawer-overlay");
+      const isClosed = drawer.classList.contains("translate-x-full");
+      if (isClosed) {
+        drawer.classList.remove("translate-x-full");
+        overlay.classList.remove("hidden");
+        validateQuoteForm();
+      } else {
+        drawer.classList.add("translate-x-full");
+        overlay.classList.add("hidden");
+      }
+    }
+
+    function addToCart(codigo) {
+      const prod = catalogJSON.productos.find(p => p.codigo === codigo);
+      if (!prod || prod.stock <= 0) {
+        showToast("Producto sin existencia", "error");
+        return;
+      }
+      const existing = cart.find(c => c.codigo === codigo);
+      if (existing && existing.qty + 1 > prod.stock) {
+        showToast("Alcanzaste el límite disponible", "limit");
+        return;
+      }
+      if (existing) existing.qty += 1;
+      else cart.push({ codigo: prod.codigo, qty: 1 });
+
+      localStorage.setItem("hierro_sammy_cart", JSON.stringify(cart));
+      renderCart();
+      applyFilters();
+      showToast(`Agregado: ${prod.producto}`);
+    }
+
+    function updateCartQty(codigo, delta) {
+      const idx = cart.findIndex(c => c.codigo === codigo);
+      if (idx === -1) return;
+      const prod = catalogJSON.productos.find(p => p.codigo === codigo);
+      if (!prod) return;
+
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty > prod.stock) {
+        showToast("Stock máximo alcanzado", "limit");
+        return;
+      } else {
+        cart[idx].qty = nextQty;
+      }
+
+      localStorage.setItem("hierro_sammy_cart", JSON.stringify(cart));
+      renderCart();
+      applyFilters();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      let totalItems = 0;
+      let totalUsd = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
+          <span class="text-3xl mb-2">🛒</span>
+          <p class="font-bold text-sm text-slate-600">Tu lista de cotización está vacía</p>
+          <p class="text-xs mt-1">Agrega productos del catálogo para solicitar tu pedido por WhatsApp.</p>
+        </div>`;
+      } else {
+        container.innerHTML = cart.map(entry => {
+          const prod = catalogJSON.productos.find(p => p.codigo === entry.codigo);
+          if (!prod) return "";
+          const lineUsd = prod.precioUsd * entry.qty;
+          const lineBs = lineUsd * catalogJSON.tasaCambio;
+          totalItems += entry.qty;
+          totalUsd += lineUsd;
+          const reachedLimit = entry.qty >= prod.stock;
+          const safeCode = prod.codigo.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+          return `
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3 shadow-2xs">
+              <div class="flex-1 min-w-0">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">${prod.codigo}</span>
+                <div class="font-bold text-xs text-slate-900 truncate mt-1">${prod.producto}</div>
+                <div class="text-xs font-extrabold text-brand-primary mt-0.5">
+                  $${lineUsd.toFixed(2)} <span class="text-slate-400 font-normal">| Bs. ${lineBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                </div>
+              </div>
+              <div class="flex items-center bg-slate-100 rounded-lg border border-slate-300 text-brand-primary">
+                <button onclick="updateCartQty('${safeCode}', -1)" class="w-7 h-7 font-extrabold text-brand-primary hover:bg-slate-200 rounded-l-lg cursor-pointer">−</button>
+                <span class="min-w-7 px-1 text-center text-xs font-extrabold text-brand-primary select-none">${entry.qty}</span>
+                <button onclick="updateCartQty('${safeCode}', 1)" ${reachedLimit ? "disabled" : ""} class="w-7 h-7 font-extrabold rounded-r-lg ${reachedLimit ? "text-slate-300 cursor-not-allowed" : "text-brand-primary hover:bg-slate-200 cursor-pointer"}">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("cart-badge-mobile").textContent = totalItems;
+      document.getElementById("cart-summary-desktop").textContent = `${totalItems} items • $${totalUsd.toFixed(2)}`;
+      document.getElementById("cart-total-usd").textContent = "$" + totalUsd.toFixed(2);
+      document.getElementById("cart-total-bs").textContent = "Bs. " + (totalUsd * catalogJSON.tasaCambio).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function validateQuoteForm() {
+      const nameVal = document.getElementById("customer-name").value.trim();
+      const idVal = document.getElementById("customer-id").value.trim();
+      const btn = document.getElementById("btn-send-whatsapp");
+      const alertBox = document.getElementById("whatsapp-validation-alert");
+
+      const isReady = nameVal.length > 0 && idVal.length > 0;
+      if (isReady) {
+        btn.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold uppercase py-3 px-4 rounded-xl text-xs sm:text-sm transition shadow-md cursor-pointer flex items-center justify-center gap-2";
+        alertBox.classList.add("hidden");
+      } else {
+        btn.className = "w-full bg-slate-300 text-slate-500 font-bold uppercase py-3 px-4 rounded-xl text-xs sm:text-sm transition cursor-not-allowed flex items-center justify-center gap-2";
+      }
+      return isReady;
+    }
+
+    function sendWhatsAppOrder() {
+      const customerName = document.getElementById("customer-name").value.trim();
+      const customerId = document.getElementById("customer-id").value.trim();
+      const alertBox = document.getElementById("whatsapp-validation-alert");
+
+      if (!customerName || !customerId) {
+        alertBox.classList.remove("hidden");
+        showToast("Ingresa tu Nombre/Empresa y Cédula/RIF", "error");
+        return;
+      }
+      if (cart.length === 0) {
+        showToast("Tu lista de cotización está vacía", "error");
+        return;
+      }
+
+      let totalUsd = 0;
+      const lines = cart.map((entry, idx) => {
+        const prod = catalogJSON.productos.find(p => p.codigo === entry.codigo);
+        if (!prod) return "";
+        const subUsd = prod.precioUsd * entry.qty;
+        totalUsd += subUsd;
+        return `${idx + 1}. *[${prod.codigo}]* ${prod.producto} — Cant: ${entry.qty} ($${subUsd.toFixed(2)})`;
+      }).filter(Boolean);
+
+      const msg = `*SOLICITUD DE PEDIDO — HIERRO SAMMY, C.A*\n` +
+        `👤 *Cliente:* ${customerName}\n` +
+        `🪪 *Cédula/RIF:* ${customerId}\n` +
+        `💱 *Tasa BCV:* ${catalogJSON.tasaCambio.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.\n` +
+        `----------------------------------\n` +
+        lines.join("\n") +
+        `\n----------------------------------\n` +
+        `💵 *TOTAL USD:* $${totalUsd.toFixed(2)}\n` +
+        `🇻🇪 *TOTAL BS:* Bs. ${(totalUsd * catalogJSON.tasaCambio).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      window.open(`https://wa.me/${config.whatsappPhone}?text=` + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-red-600 text-white"
+        : type === "limit"
+        ? "bg-amber-600 text-white"
+        : "bg-brand-primary text-white";
+      toast.className = `toast-anim pointer-events-auto ${colors} px-4 py-3 rounded-xl shadow-xl text-xs font-bold flex items-center gap-2`;
+      toast.innerHTML = `<span>${type === "error" ? "⚠️" : "✔"}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
